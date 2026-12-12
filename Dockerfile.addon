@@ -1,0 +1,6 @@
+ARG BASE_IMAGE=comfyui-base:latest
+FROM ${BASE_IMAGE}
+
+COPY . /app/ComfyUI/custom_nodes/comfyui-speaker-separation/
+RUN python -I /app/ComfyUI/custom_nodes/comfyui-speaker-separation/speaker_runtime/install_runtime.py \
+    --model-root /app/ComfyUI/models/speaker-separation

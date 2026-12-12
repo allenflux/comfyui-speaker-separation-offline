@@ -1,0 +1,79 @@
+{
+  "attribute_separation_windows.py": {
+    "packaged_sha256": "e2cdb241d95af72adffeef84ff6d9ad4efe68af588235654c19f08ec43e613e6"
+  },
+  "audit_track_coverage.py": {
+    "packaged_sha256": "79b9170f48dafd4aa2ac4f95372e2cdc8280e0d17e8eeba6724cd564c0b2d716"
+  },
+  "background_assets.json": {
+    "packaged_sha256": "26a9082ac0409ca91f929285ef3323a6fe9c96c21d893ff4c55a6476ddb00964"
+  },
+  "background_routing.py": {
+    "packaged_sha256": "6fc9b37b25611c30a2e409708254c9ed444198387365959958dfa90f7851b720"
+  },
+  "bind_assets.py": {
+    "packaged_sha256": "eaaae1536be99e83c44f175e9fc6c00504bdcc52abe6350c1afe185fa4dbcb66"
+  },
+  "crop_context_embedding.py": {
+    "packaged_sha256": "1ff1d93eefddcb7e810e99910eb144f740ff61d36b944289e0db8abc772d14d8"
+  },
+  "install_runtime.py": {
+    "packaged_sha256": "81cc9a3bc0935a7ec88bcca853edf0030809ad060bb89659a103716a1f2fbeb9"
+  },
+  "load_multidecoder.py": {
+    "packaged_sha256": "47c2886b5cba2d70a19638f3118c60e876f43e6f4dc4dcba99232edea17fd667"
+  },
+  "mixture_gain.py": {
+    "packaged_sha256": "67490b8dcab3abba624875918eec6a171e6b6ccd2a435592f0a7cd6ad430e2e2"
+  },
+  "prepare_background_assets.py": {
+    "packaged_sha256": "188a929d580f8cc39bdb87b3eb8f41ae0e8f648c2e78bc3e8e5dde2c77725cc2"
+  },
+  "prepare_corrnet_assets.py": {
+    "packaged_sha256": "2059db3613dd9a58d85cae6054cdb2f3ce6c5f5f929ebf8177f83bd15a108f69"
+  },
+  "prepare_tse_conditions.py": {
+    "packaged_sha256": "c25f57ec7ee45260034f020ca607a71b08fe4efc3b27d9d9a8ac925f8fb404ee"
+  },
+  "preprocess_background.py": {
+    "packaged_sha256": "741e1492413ea76034e1007a05167aafed7c404bd7056b018bb97347b2906846"
+  },
+  "recluster_exclusive_turns.py": {
+    "packaged_sha256": "5271b9d93e5ea10a9b6726cee21f8576cbc0e3a5eb5ce5d33900c900d608e7dd"
+  },
+  "requirements-background.txt": {
+    "packaged_sha256": "bb05ce6383f37a1241244ad15dada63aeb98ce9f386421277e72477dc4d8c86f"
+  },
+  "requirements-diar.txt": {
+    "packaged_sha256": "9010a68a3294bf3dff30f55a5b86fe24f9c32c073ade8c0bd08a1d63bf5bd6be"
+  },
+  "requirements-multi.txt": {
+    "packaged_sha256": "5aa2d9f86fb26e119cb3f1428b41cc4ff580733dd2e4a57e2d5ece81ca58d0bb"
+  },
+  "restore_single_speaker_regions.py": {
+    "packaged_sha256": "0d4e98a0ea3d1c675b50de3b8968fbb8d138fcd92ecb00fa7dfdb305d5d68978"
+  },
+  "run_automatic_pipeline.py": {
+    "packaged_sha256": "76e2c6da793a3bbfa2ca7c14ad6484a15c0b5d3e0798f921e2d9824a77dffeae"
+  },
+  "run_diarization.py": {
+    "packaged_sha256": "4480fd65579dc72248ae6d503e4300ca7a5aa350bd3936add212567526a20556"
+  },
+  "run_multidecoder_long.py": {
+    "packaged_sha256": "c5df56e94930b2888e82342267d93e5aaae707215bd88394c08fae673433581b"
+  },
+  "separate_corrnet_windows.py": {
+    "packaged_sha256": "a6c28296de80830beea5c84ccd84d04e0df5bb6f75e5bf13821bd1c5f7dd7b21"
+  },
+  "speaker_decisions.py": {
+    "packaged_sha256": "a1bea847bf844a68181cb96e6f56695c44b6df98eb4eed296683b82168f65e5d"
+  },
+  "suppress_duplicate_leakage.py": {
+    "packaged_sha256": "6f8773fc9c78b384da2f2ec50cb8653cd7634a971df830400540ffc34f2fc78d"
+  },
+  "vendor/MultiDecoderDPRNN_model.py": {
+    "source": "https://github.com/asteroid-team/asteroid/blob/master/egs/wsj0-mix-var/Multi-Decoder-DPRNN/model.py",
+    "license": "vendor/ASTEROID_LICENSE",
+    "packaged_sha256": "82791596e3541843f011824018df60be0e332326a6ad4e80bff4b57d617ad91c"
+  }
+}

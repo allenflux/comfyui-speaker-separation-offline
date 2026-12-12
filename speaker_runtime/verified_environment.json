@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "environment": "existing isolated Linux CPU environments",
+  "checks": [
+    "resource symlinks created in isolated package directory",
+    "MultiDecoder loaded offline: 5231370 parameters",
+    "Community-1 loaded offline",
+    "packaged CLI help succeeds",
+    "bind dry-run makes no changes",
+    "bind refuses existing resource conflicts",
+    "packaged Python syntax valid"
+  ],
+  "versions": {
+    "torch": "2.12.1+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "numpy": "2.3.5",
+    "scipy": "1.18.0",
+    "soundfile": "0.14.0",
+    "asteroid": "0.7.0",
+    "asteroid-filterbanks": "0.4.0",
+    "pytorch-lightning": "2.6.6",
+    "pyannote.audio": "4.0.4",
+    "huggingface-hub": "0.36.2"
+  },
+  "limitations": "Verified reuse of existing environments; not a clean-machine install or online ComfyUI deployment."
+}

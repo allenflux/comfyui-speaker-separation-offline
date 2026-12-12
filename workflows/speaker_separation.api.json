@@ -1,0 +1,7 @@
+{
+  "1": {
+    "class_type": "AutomaticSpeakerSeparation",
+    "inputs": {"media_file": "input.wav"},
+    "_meta": {"title": "自动说话人分离"}
+  }
+}

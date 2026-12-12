@@ -1,0 +1,6 @@
+.git
+**/__pycache__
+**/.pytest_cache
+speaker_runtime/models
+speaker_runtime/.*-venv
+tests
