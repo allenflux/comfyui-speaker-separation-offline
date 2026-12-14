@@ -1,25 +1,20 @@
-# speaker separation
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Speaker Separation · 将多人对话按说话人拆成独立音轨"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 从音频或视频中分离各位说话人的声音，输出保留原始时间轴的独立音轨和发言时间表。后续可以按说话人转写、配音或单独调整音量。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["载入多人访谈录音"] --> B["自动识别说话人"] --> C["分离各自的音轨"] --> D["对照时间表逐人试听"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![载入多人访谈录音 → 自动识别说话人 → 分离各自的音轨 → 对照时间表逐人试听](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.4**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-speaker-separation-offline@1.0.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-speaker-separation-offline@1.0.4 --mode local --no-de
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -45,15 +40,7 @@ comfy node install comfyui-speaker-separation-offline@1.0.4 --mode local --no-de
 
 工作流标识 `AutomaticSpeakerSeparation`　·　菜单 `音频/说话人分离`
 
-```mermaid
-flowchart LR
-    N["自动说话人分离"]
-    A["media_file · STRING"] -->|必填| N
-    N -->|输出| Z["人物音轨 · AUDIO<br/>人物编号 · STRING<br/>结果JSON · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![自动说话人分离 · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -70,15 +57,7 @@ flowchart LR
 
 工作流标识 `SpeakerSeparationResult`　·　菜单 `音频/说话人分离`
 
-```mermaid
-flowchart LR
-    N["说话人分离结果"]
-    A["separation · SPEAKER_SEPARATION_RESULT"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![说话人分离结果 · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -92,20 +71,16 @@ flowchart LR
 
 工作流标识 `SpeakerSeparationProcess`　·　菜单 `音频/说话人分离`
 
-```mermaid
-flowchart LR
-    N["说话人及背景分离"]
-    A["source · AUDIO STRING"] -->|必填| N
-    N -->|输出| Z["SPEAKER_SEPARATION_RESULT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![说话人及背景分离 · 接线图](docs-cn/art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
 | 必填 | `source` | `AUDIO,STRING` | 接线输入 |
 | 输出 1 | `SPEAKER_SEPARATION_RESULT` | `SPEAKER_SEPARATION_RESULT` | — |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
