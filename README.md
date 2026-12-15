@@ -1,42 +1,64 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Speaker Separation · 将多人对话按说话人拆成独立音轨"></h1>
+# Speaker Separation
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-从音频或视频中分离各位说话人的声音，输出保留原始时间轴的独立音轨和发言时间表。后续可以按说话人转写、配音或单独调整音量。
+## 简介
 
-## 使用示例
+从音频或视频中分离各位说话人的声音，输出保留原始时间轴的独立音轨和发言时间表。
 
-![载入多人访谈录音 → 自动识别说话人 → 分离各自的音轨 → 对照时间表逐人试听](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 从音频或视频中按说话人分轨
+- 保留每位说话人的发言时间和编号
+- 以 JSON 输出对话轮次
+
+<a name="catalog"></a>
+
+[查看全部 3 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>按说话人拆分访谈音轨</summary>
+
+相关节点　[自动说话人分离](#node-1)
+
+![按说话人拆分访谈音轨](docs-cn/art/workflow.svg)
+
+![自动说话人分离 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [自动说话人分离](#node-1)。
+
+将多人访谈拆成独立音轨，每条音轨保留原始时间位置。对照发言时间表逐人试听，就能单独调整音量，或把指定说话人的片段送去转写。
+
+[从 WAV 录音中分离说话人 · JSON](workflows/speaker_separation.json) · [说话人分离的 API 输入示例 · JSON](workflows/speaker_separation.api.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**3** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-speaker-separation-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **自动说话人分离**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `自动说话人分离`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [自动说话人分离](#node-1) | `AutomaticSpeakerSeparation` | 1 / 0 | `AUDIO` · `STRING` |
-| [说话人分离结果](#node-2) | `SpeakerSeparationResult` | 1 / 0 | 执行终点 |
-| [说话人及背景分离](#node-3) | `SpeakerSeparationProcess` | 1 / 0 | `SPEAKER_SEPARATION_RESULT` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### 自动说话人分离
+<details>
+<summary>自动说话人分离</summary>
 
 工作流标识 `AutomaticSpeakerSeparation`　·　菜单 `音频/说话人分离`
 
@@ -51,9 +73,12 @@ comfy node install comfyui-speaker-separation-offline@1.0.4 --mode local --no-de
 
 可作为工作流执行终点。
 
+</details>
+
 <a name="node-2"></a>
 
-### 说话人分离结果
+<details>
+<summary>说话人分离结果</summary>
 
 工作流标识 `SpeakerSeparationResult`　·　菜单 `音频/说话人分离`
 
@@ -65,9 +90,12 @@ comfy node install comfyui-speaker-separation-offline@1.0.4 --mode local --no-de
 
 可作为工作流执行终点。
 
+</details>
+
 <a name="node-3"></a>
 
-### 说话人及背景分离
+<details>
+<summary>说话人及背景分离</summary>
 
 工作流标识 `SpeakerSeparationProcess`　·　菜单 `音频/说话人分离`
 
@@ -78,13 +106,13 @@ comfy node install comfyui-speaker-separation-offline@1.0.4 --mode local --no-de
 | 必填 | `source` | `AUDIO,STRING` | 接线输入 |
 | 输出 1 | `SPEAKER_SEPARATION_RESULT` | `SPEAKER_SEPARATION_RESULT` | — |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
